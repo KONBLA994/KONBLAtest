@@ -655,6 +655,11 @@ class KPricerApp(tk.Tk):
                                  "USD Rate, and Target Profit.")
             return
 
+        if usd_rate <= 0:
+            messagebox.showerror("Input Error",
+                                 "USD Rate must be greater than zero.")
+            return
+
         game = self.game_var.get()
         rank = self.rank_var.get()
         if not game or not rank:
@@ -879,6 +884,11 @@ class KPricerApp(tk.Tk):
         except ValueError:
             messagebox.showerror("Input Error",
                                  "Enter valid numbers for Target Profit and USD Rate.")
+            return
+
+        if rate <= 0:
+            messagebox.showerror("Input Error",
+                                 "USD Rate must be greater than zero.")
             return
 
         # Clear
